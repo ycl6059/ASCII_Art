@@ -154,7 +154,7 @@ elseif Picstyle=="manual"
     Sharpen=input('锐化? (1-拉普拉斯, 2-unsharp mask, 0-跳过): ',"s");
     if Sharpen=="1"
         sharpen=input('锐化强度: ');
-        lapmask=fspecial("laplacian",0);                                   % 创建预定义的二維滤波器
+        lapmask=fspecial("laplacian",0);                                   % 创建预定义的二维滤波器
         GraPic=GraPic-sharpen*imfilter(GraPic,lapmask,"replicate");        % 拉普拉斯滤波器锐化,推荐[0.0,1.5]
         GraPic=max(0,min(1,GraPic));
     elseif Sharpen=="2"
@@ -194,7 +194,6 @@ end
 origin=rgb2gray(im2double(imresize(OriPic,tempmul,"nearest")));            % 用于参考的图像
 [D,R,C,P,S]=evaluate(origin,GraPic_gray);                                  % 预处理图像客观评价
 fprintf('D: %.4f, R: %.4f, C: %.4f, PSNR: %.4f, SSIM: %.4f\n',D,R,C,P,S);
-
 
 % === 第5步: 建立灰度到字符的映射✅
 if Asciistyle=="less"
