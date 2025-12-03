@@ -18,10 +18,17 @@ fprintf('图像格式: %s\n',info.Format);
 fprintf('图像尺寸: %d x %d\n',info.Width,info.Height);
 fprintf('颜色类型: %s\n',info.ColorType);
 fprintf('位深度: %d\n',info.BitDepth);
+
 [img,map]=imread(Picname);                                                 % 读入原始图片
 if isempty(map)                                                            % 判断图像类型
-    fprintf('这是一个RGB图像\n');
-    OriPic=img;                                                            % 将RGB图像存储为三维矩阵(高×宽×3通道RGB)
+    if strcmp(info.ColorType,'grayscale')
+        fprintf('这是一个灰度图像\n');
+        OriPic=cat(3,img,img,img);                                         % 将灰度图像复制为三通道格式
+        fprintf('已将单通道灰度图像复制为三通道伪灰度图像...\n');
+    else
+        fprintf('这是一个RGB图像\n');
+        OriPic=img;                                                        % 将RGB图像存储为三维矩阵(高×宽×3通道RGB)
+    end
 else
     fprintf('这是一个索引图像\n');
     indexed_img=img;
@@ -49,6 +56,9 @@ if Picstyle=="auto"
     fprintf('采用预设方案对图像进行预处理...\n');
 
     if Fileformat=="txt"
+
+        % fprintf('图像取反...\n');
+        % GraPic=1-GraPic;
 
         fprintf('自适应中值滤波(5)...\n');
         Smax=5; for i=1:3; GraPic(:,:,i)=adpmedian(GraPic(:,:,i),Smax); end
@@ -96,6 +106,11 @@ if Picstyle=="auto"
 
 elseif Picstyle=="manual"
     fprintf('采用自定义方案对图像进行预处理...\n');
+
+    Invert=input('图像取反? (1-是, 0-跳过): ',"s");
+    if Invert=="1"
+        GraPic=1-GraPic;                                                   % 图像取反(负片效果)
+    end
 
     Denoise=input('去噪? (1-中值, 2-自适应, 3-高斯, 4-双边, 0-跳过): ',"s");
     if Denoise=="1"
@@ -375,8 +390,8 @@ htmlHead=sprintf(['<!DOCTYPE html>\n'...
     '}\n'...
     'pre {\n'...
     '    font-family: "Courier New", "SimSun", monospace;\n'...
-    '    font-size: 2px;\n'...
-    '    line-height: 2px;\n'...
+    '    font-size: 5px;\n'...
+    '    line-height: 5px;\n'...
     '    letter-spacing: 0px;\n'...
     '    white-space: pre;\n'...
     '}\n'...
